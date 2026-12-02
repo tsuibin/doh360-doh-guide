@@ -1,0 +1,42 @@
+{
+  "listen": "127.0.0.1",
+  "port": 5353,
+  "log_level": "info",
+
+  "providers": [
+    {"name": "360", "url": "https://doh.360.cn/dns-query",
+     "seeds": ["101.91.111.153", "36.99.170.86", "106.63.24.74"]},
+    {"name": "alidns", "url": "https://dns.alidns.com/dns-query",
+     "seeds": ["223.5.5.5", "223.6.6.6"]},
+    {"name": "dnspod", "url": "https://doh.pub/dns-query",
+     "seeds": []},
+    {"name": "cloudflare", "url": "https://cloudflare-dns.com/dns-query",
+     "seeds": ["1.1.1.1", "1.0.0.1"]}
+  ],
+
+  "bootstrap_dns": ["223.5.5.5", "119.29.29.29", "114.114.114.114"],
+  "fallback_dns": ["223.5.5.5", "119.29.29.29", "114.114.114.114"],
+
+  "arbitration": {
+    "providers_per_query": 3,
+    "min_agree": 2,
+    "verify_with_plain": true,
+    "promote_score": 2,
+    "demote_score": 3,
+    "fail_score": 2,
+    "min_score": 25
+  },
+
+  "cache": {
+    "max_entries": 20000,
+    "max_ttl": 3600,
+    "min_ttl": 30,
+    "untrusted_ttl": 60,
+    "negative_ttl": 60,
+    "conflict_threshold": 2,
+    "quarantine": 300
+  },
+
+  "timeouts": {"doh": 1.2, "plain": 1.5, "probe_budget": 2.6},
+  "pool": {"per_endpoint": 3}
+}
