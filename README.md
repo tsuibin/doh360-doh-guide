@@ -7,6 +7,14 @@
 > 这是 v1 教材 [`doh360-loongarch64-guide`](https://github.com/tsuibin/doh360-loongarch64-guide) 的演进版。
 > v1 讲的是“原理 + 单上游 + 明文兜底”，v2 解决的是“单一 DoH 说错话怎么办、上游全挂怎么办、装完怎么干净卸掉”。
 
+## 文档
+
+| 文档 | 看什么 |
+|---|---|
+| **README**（本文） | 它解决什么问题、怎么装、怎么排查 |
+| [docs/技术文档.md](docs/技术文档.md) | 软件说明、功能清单、原理细节（自举/仲裁/缓存白名单）、实测数据、还没解决的问题 |
+| [docs/升级说明.md](docs/升级说明.md) | 与 v1 的差异、八条评审问题的逐条落地、后续路线 |
+
 ---
 
 ## 它解决什么问题
@@ -184,7 +192,8 @@ v1 的 `doh360-proxy.py`、`doh360-proxy.service`、`resolved.conf.d/360-doh.con
 | `scripts/verify.sh` | 三条路径 + 链路配置验证 |
 | `scripts/test-fallback.sh` | 备用端口故障演练（强制明文 / 强制 DoH 全挂） |
 | `scripts/query.py` | 不依赖 dig 的查询客户端 |
-| `tests/test_arbitration.py` | 12 个单元测试，全部离线可跑 |
+| `tests/test_arbitration.py` | 13 个单元测试，全部离线可跑 |
+| `docs/技术文档.md` | 软件说明、功能、原理、实测结果、未解决问题（完整技术版） |
 | `docs/升级说明.md` | 设计取舍、与 v1 的差异、后续路线 |
 
 ```bash
@@ -198,5 +207,7 @@ python3 tests/test_arbitration.py     # 离线跑，覆盖仲裁/缓存/冲突�
 - 纯 IPv6 出口：自举会查 AAAA，但回退列表若全是 v4 仍会挂，需要在配置里显式写 v6 服务器。
 - DNSSEC 验证：当前按 `DNSSEC=no` 处理。
 - 指标端点：现在只有日志，下一步可以加 Prometheus 文本格式的 `/metrics`。
+
+详细现状见 [docs/技术文档.md](docs/技术文档.md) 第五节。
 
 许可：MIT。
