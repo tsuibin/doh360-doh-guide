@@ -127,11 +127,19 @@ class TestArbitration(Base):
     def test_provider_score_moves(self):
         ANSWER[("pa", "d.example")] = (["1.1.1.1"], 0, 300)
         ANSWER[("pb", "d.example")] = (["1.1.1.1"], 0, 300)
-        P.PROVIDERS[2].score = 50
         self.resolve_name("d.example")
         by_name = {p.name: p.score for p in P.PROVIDERS}
         self.assertGreater(by_name["pa"], 50)
-        self.assertLess(by_name["pc"], 50)   # 落败方降分
+        self.assertGreater(by_name["pb"], 50)
+
+    def test_loser_is_demoted(self):
+        # 只留两家且答案相反：凑不出多数派，不会提前退出，落败方必然被扣分
+        P.PROVIDERS = P.PROVIDERS[:2]
+        ANSWER[("pa", "z.example")] = (["1.1.1.1"], 0, 300)
+        ANSWER[("pb", "z.example")] = (["2.2.2.2"], 0, 300)
+        PLAIN.clear()
+        self.resolve_name("z.example")
+        self.assertLess(min(p.score for p in P.PROVIDERS), 50)
 
 
 class TestFallback(Base):
